@@ -700,17 +700,30 @@ export function BrandGuidelinesPage() {
     window.setTimeout(() => setMessage(text), 50)
   }
 
-  // Mark the section in view in the desktop menu.
+  // Track the section in view: the last one whose top has passed just under the sticky site header.
+  // At the bottom of the page the last section counts, even if it is too short to reach the top.
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) if (entry.isIntersecting) setCurrent(entry.target.id)
-    }, { rootMargin: '-90px 0px -70% 0px' })
-    for (const [id] of sections) {
-      const section = document.getElementById(id)
-      if (section) observer.observe(section)
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const offset = 140
+      let active: string | null = null
+      for (const [id] of sections) {
+        const section = document.getElementById(id)
+        if (section && section.getBoundingClientRect().top <= offset) active = id
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = sections[sections.length - 1][0]
+      setCurrent(active)
     }
-    return () => observer.disconnect()
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
   }, [])
 
   return (
@@ -725,7 +738,7 @@ export function BrandGuidelinesPage() {
               <p className="bp-toc-title">On this page</p>
               <ol>
                 {sections.map(([id, title]) => (
-                  <li key={id}><a href={`#${id}`} aria-current={current === id ? 'true' : undefined}>{title}</a></li>
+                  <li key={id}><a href={`#${id}`} aria-current={current === id ? 'location' : undefined}>{title}</a></li>
                 ))}
               </ol>
             </nav>
@@ -733,7 +746,7 @@ export function BrandGuidelinesPage() {
               <details className="bp-jump bp-toc" ref={jumpRef}>
                 <summary><Icon name="list" />Jump to section</summary>
                 <nav aria-label="Jump to section" onClick={(event) => { if ((event.target as HTMLElement).closest('a')) jumpRef.current?.removeAttribute('open') }}>
-                  <ol>{sections.map(([id, title]) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}</ol>
+                  <ol>{sections.map(([id, title]) => <li key={id}><a href={`#${id}`} aria-current={current === id ? 'location' : undefined}>{title}</a></li>)}</ol>
                 </nav>
               </details>
               <Hero />

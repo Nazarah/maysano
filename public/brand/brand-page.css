@@ -114,14 +114,19 @@
   padding: 4px 12px;
   border-left: 2px solid var(--mys-brand-line);
   color: var(--mys-brand-text-muted);
+  transition: background-color 150ms ease, color 150ms ease;
   text-decoration: none;
 }
 .bp-page .bp-toc a:hover { color: var(--mys-brand-text); text-decoration: underline; }
-.bp-page .bp-toc a[aria-current="true"] {
-  color: var(--mys-brand-text);
+/* Current section: solid sage fill with ink text (6.0 : 1, the brand's text-on-sage pairing). */
+.bp-page .bp-toc a[aria-current="location"] {
+  background: var(--mys-brand-fill);
   border-left-color: var(--mys-brand-fill);
+  color: var(--mys-brand-on-brand);
   font-weight: 700;
+  border-radius: 0 var(--mys-radius-sm, 4px) var(--mys-radius-sm, 4px) 0;
 }
+.bp-page .bp-jump a[aria-current="location"] { padding-left: 12px; }
 .bp-page .bp-jump {
   margin-top: 24px;
   background: var(--mys-brand-surface);
@@ -186,7 +191,7 @@
 .bp-page .bp-btn--secondary:hover { background: color-mix(in srgb, var(--mys-brand-fill) 12%, transparent); text-decoration: none; }
 .bp-page .bp-btn .bp-meta { font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
-.bp-page .bp-btn, .bp-page .bp-copy { transition: none !important; }
+.bp-page .bp-btn, .bp-page .bp-copy, .bp-page .bp-toc a { transition: none !important; }
 }
 /* ---------- Cards and callouts ---------- */
 .bp-page .bp-card {
