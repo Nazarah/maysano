@@ -623,7 +623,7 @@ function Downloads() {
     ['One-pager (light and dark)', 'A4 one-page overview template', <p className="bp-files">
       <DownloadLink path="templates/Maysano-one-pager-light.pdf" format="PDF, light" kb={521} what="the one-pager" />
       <DownloadLink path="templates/Maysano-one-pager-dark.pdf" format="PDF, dark" kb={523} what="the one-pager" />
-    </p>, '1.1 MB'],
+    </p>, '1 MB'],
     ['Fonts', 'Sansation and Courier Prime', <p className="bp-files">
       <a href="https://fonts.google.com/specimen/Sansation">Sansation on Google Fonts</a>
       <a href="https://fonts.google.com/specimen/Courier+Prime">Courier Prime on Google Fonts</a>
