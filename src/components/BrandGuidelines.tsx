@@ -590,8 +590,8 @@ function Layout() {
           <h3 id="one-pager">One-pager</h3>
           <p>An A4 one-pager in <strong>light</strong> and <strong>dark</strong> versions: a light sage header with the colour logo, three key facts each with a small illustration, two short text columns, a sage callout with our rallying line, and a footer with the tagline and copyright. Margins are 48 px (about 12 mm).</p>
           <p className="bp-files">
-            <DownloadLink path="templates/Maysano-one-pager-light.pdf" format="Light (PDF, 525 KB)" what="the one-pager" />
-            <DownloadLink path="templates/Maysano-one-pager-dark.pdf" format="Dark (PDF, 528 KB)" what="the one-pager" />
+            <DownloadLink path="templates/Maysano-one-pager-light.pdf" format="Light (PDF, 521 KB)" what="the one-pager" />
+            <DownloadLink path="templates/Maysano-one-pager-dark.pdf" format="Dark (PDF, 523 KB)" what="the one-pager" />
           </p>
         </div>
       </div>
@@ -621,8 +621,8 @@ function Downloads() {
     ['Deck template (dark)', '12-layout presentation template', <p className="bp-files"><DownloadLink path="templates/Maysano-deck-template-dark.pptx" format="PPTX" kb={590} what="the dark deck template" /></p>, '590 KB'],
     ['Deck style guide', 'Full visual guide to the presentation style', <p className="bp-files"><DownloadLink path="templates/Maysano-deck-style-guide-v3.1.pdf" format="PDF" kb={4700} what="the deck style guide" /></p>, '4.7 MB'],
     ['One-pager (light and dark)', 'A4 one-page overview template', <p className="bp-files">
-      <DownloadLink path="templates/Maysano-one-pager-light.pdf" format="PDF, light" kb={525} what="the one-pager" />
-      <DownloadLink path="templates/Maysano-one-pager-dark.pdf" format="PDF, dark" kb={528} what="the one-pager" />
+      <DownloadLink path="templates/Maysano-one-pager-light.pdf" format="PDF, light" kb={521} what="the one-pager" />
+      <DownloadLink path="templates/Maysano-one-pager-dark.pdf" format="PDF, dark" kb={523} what="the one-pager" />
     </p>, '1.1 MB'],
     ['Fonts', 'Sansation and Courier Prime', <p className="bp-files">
       <a href="https://fonts.google.com/specimen/Sansation">Sansation on Google Fonts</a>
